@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИИ-кейсы ЭлектроОптимы</title>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* VOICE occasion: внутренняя презентация инженера, уверенная и спокойная
+   IDEA лендинг продукта, который листают сверху вниз: каждый кейс — отдельный экран-история
+   PICTURE реальные экраны: чат с ИИ, ноутбук с 3D-дашбордом, iPhone с заказ-нарядом
+   COLOUR белый и светло-голубой фон, фирменный синий ЭлектроОптимы, тёмно-синие полосы-разделители
+   TYPE Manrope для заголовков, Inter для текста, JetBrains Mono для маркировок и кода
+   LAYOUT на ноутбуке: текст и картинка в полосах на всю ширину; на телефоне: заголовок, картинка, карточки */
+:root{color-scheme:light;--bg:#FFFFFF;--soft:#EEF4FA;--ink:#16324F;--body:#4A5E73;--blue:#1670AE;--brand:#33AAE0;--deep:#0F2740;--line:#DCE7F2;--card:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Arial,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,76px);font-weight:800}
+h2{font-size:clamp(32px,4vw,52px);font-weight:800}
+h3{font-size:22px;font-weight:700;line-height:1.25}
+p{margin:0}
+a{color:var(--blue)}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.soft{background:linear-gradient(135deg,#F7FAFD,#E6F0F9)}
+.deep{background:var(--deep);color:#EAF3FB}
+.deep h2,.deep h3{color:#fff}
+.deep .lead,.deep .txt{color:#B9CCE0}
+.kicker{font-size:16px;font-weight:600;color:var(--blue);margin-bottom:14px}
+.deep .kicker{color:#8FD0F2}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--body);max-width:62ch}
+.txt{color:var(--body);font-size:16px}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 14px 34px rgba(22,50,79,.07);display:flex;flex-direction:column;gap:10px}
+.deep .card{background:#17345A;border-color:#24466F;box-shadow:none}
+.card.acc{background:linear-gradient(135deg,#13629A,#1670AE);border-color:#1670AE}
+.card.acc h3{color:#fff}.card.acc .txt{color:#E3F1FB}
+.num{font:800 clamp(44px,5vw,72px)/1 Manrope,Arial,sans-serif;color:var(--blue);letter-spacing:-.03em}
+.badge{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font:800 18px/44px Manrope,Arial,sans-serif;text-align:center;flex:none}
+.card.acc .badge{background:#fff;color:var(--blue)}
+.code{font:500 clamp(15px,1.6vw,20px)/1.4 "JetBrains Mono",Consolas,monospace;background:var(--ink);color:#8FD6F7;padding:16px 20px;border-radius:12px;overflow-wrap:anywhere}
+.pill{display:inline-block;font-size:14px;font-weight:600;padding:5px 14px;border-radius:99px;white-space:nowrap}
+.ok{background:#D7F0E1;color:#1C5A36}.wip{background:#FDE9C4;color:#7A4500}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:44px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:none}
+.nav img{height:30px;width:auto}
+.links{display:flex;gap:6px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;color:var(--ink);font-size:15px;font-weight:600;padding:8px 14px;border-radius:99px;transition:background .3s,color .3s}
+.links a.on{background:var(--blue);color:#fff}
+.bar{position:fixed;top:0;left:0;height:3px;background:var(--brand);z-index:30;width:0}
+/* hero */
+.hero{position:relative;min-height:min(92svh,900px);display:flex;align-items:center;overflow:hidden;background:#F2F7FC}
+.hero .ph{position:absolute;right:0;top:0;width:62%;height:100%;object-fit:cover;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#F2F7FC 38%,rgba(242,247,252,.6) 55%,rgba(242,247,252,0) 75%)}
+.hero .in{position:relative;z-index:2;max-width:680px}
+.hero .lead{margin:26px 0 34px}
+.who{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:16px;color:var(--body)}
+.who b{color:var(--ink)}
+.cue{position:absolute;left:50%;bottom:26px;z-index:2;width:28px;height:46px;border:2px solid var(--blue);border-radius:16px;transform:translateX(-50%)}
+.cue::after{content:"";position:absolute;left:50%;top:9px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--blue);animation:cue 1.8s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+/* overview */
+.ov{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.ov img{border-radius:24px;height:100%;max-height:620px;width:100%;object-fit:cover}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:padding .3s}
+.row:hover{padding-left:8px}
+.row .i{font:800 22px Manrope,Arial,sans-serif;color:var(--blue)}
+/* steps */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;position:relative}
+.flow .card{position:relative}
+.flow .card:not(:last-child)::after{content:"";position:absolute;right:-18px;top:50%;width:14px;height:14px;border-top:3px solid var(--brand);border-right:3px solid var(--brand);transform:translateY(-50%) rotate(45deg)}
+.demo{position:relative;width:100%;aspect-ratio:1664/690;margin-top:40px}
+.demo iframe{position:absolute;left:0;top:0;width:1664px;height:690px;border:0;transform-origin:0 0;background:transparent}
+/* zainsk */
+.zk{position:relative}
+.zk video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.zk .ov2{position:absolute;left:max(5vw,16px);top:50%;transform:translateY(-50%);width:min(36%,460px);display:flex;flex-direction:column;gap:14px}
+/* phone */
+.ph2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center}
+.ph2 img{max-height:720px;width:auto;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.chips span{font-size:14px;font-weight:600;color:#134E80;background:#D9EAF8;padding:6px 14px;border-radius:99px}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.shots figure{margin:0;text-align:center;font-size:15px;font-weight:600;color:var(--body)}
+.shots img{border:5px solid var(--ink);border-radius:22px;margin-bottom:10px;box-shadow:0 12px 26px rgba(22,50,79,.18);width:100%}
+.tw{border:1px solid #DCE3EA;border-radius:16px;overflow:auto;background:#fff}
+table{border-collapse:collapse;width:100%}
+th{font-weight:600;font-size:14px;color:#6B7785;background:#F4F6F8;text-align:left;padding:13px 16px;border-bottom:1px solid #E1E6EB;white-space:nowrap}
+td{font:500 14px/1.45 "JetBrains Mono",Consolas,monospace;color:#1B222B;padding:14px 16px;border-bottom:1px solid #E6EAEE;vertical-align:top}
+tr:last-child td{border-bottom:0}
+.route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:s}
+.route .card{padding:20px}
+.route .card h3{font-size:19px}
+.rg{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin-top:44px;gap:28px}
+.net{position:relative;width:100%;aspect-ratio:1664/470}
+.netin{position:absolute;left:0;top:0;width:1664px;height:470px;transform-origin:0 0}
+@media(min-width:761px){.route{display:none}}
+.gal{display:grid;gap:22px;margin-top:22px}.g2a{grid-template-columns:repeat(2,minmax(0,1fr))}.g3a{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gal figure{margin:0}.gal img{width:100%;border:1px solid #DCE3EA;border-radius:14px;box-shadow:0 16px 36px rgba(22,50,79,.12);transition:transform .4s}.gal img:hover{transform:translateY(-6px)}
+.gal figcaption{font-size:15px;color:var(--body);margin-top:10px}.gal b{color:var(--ink)}
+.mascot{position:absolute;right:-10px;bottom:-30px;width:min(16vw,220px);height:auto}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+/* footer */
+.end{position:relative;min-height:560px;display:flex;align-items:center;justify-content:flex-end;overflow:hidden;background:#F2F7FC}
+.end img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.end::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(242,247,252,.97) 30%,rgba(242,247,252,.85) 48%,rgba(242,247,252,0) 70%)}
+.end .in{position:relative;z-index:2;text-align:right;max-width:560px;display:flex;flex-direction:column;gap:16px;align-items:flex-end}
+/* reveal */
+.js [data-r]{opacity:0;transform:translateY(46px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js [data-r="l"]{transform:translateX(-60px)}.js [data-r="r"]{transform:translateX(60px)}.js [data-r="z"]{transform:scale(.92)}
+.js [data-r].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none;transition:none}.cue::after{animation:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.route{grid-template-columns:repeat(3,minmax(0,1fr))}.zk .ov2{position:static;transform:none;width:auto;padding:0 max(5vw,16px) 40px}}
+@media(max-width:760px){.net{display:none}.g2a,.g3a{grid-template-columns:minmax(0,1fr)}.g2,.g3,.flow,.head,.ov,.ph2,.rg{grid-template-columns:minmax(0,1fr)}.head{gap:14px}.flow .card::after{display:none}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .ph{width:100%;opacity:.35}.hero::after{background:linear-gradient(180deg,rgba(242,247,252,.6),#F2F7FC 70%)}.ov img{max-height:260px}.end::after{background:rgba(242,247,252,.88)}.nav img{height:24px}}
+@media(max-width:520px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:32px minmax(0,1fr)}.row .pill{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<nav class="nav"><div class="wrap">
+<a href="#top"><img src="assets/logo.png" alt="ЭлектроОптима"></a>
+<div class="links" id="links"><a href="#marking">Маркировка</a><a href="#zainsk">Заинск</a><a href="#profelectro">ПрофЭлектро</a><a href="#supply">Снабжение</a><a href="#cmi">ЦМИ</a><a href="#summary">Итоги</a></div>
+</div></nav>
+
+<header class="hero band" id="top">
+<img class="ph" id="heroImg" src="assets/brain.jpg" alt="Рука робота держит светящийся мозг">
+<div class="wrap" style="width:100%"><div class="in">
+<p class="kicker" data-r>ПТО · кейсы применения ИИ</p>
+<h1 data-r>ИИ на производстве: 5&nbsp;реальных кейсов</h1>
+<p class="lead" data-r>От маркировки проводов до систем прослеживаемости — что уже работает и что в разработке.</p>
+<div class="who" data-r><span><b>Рамиль Муртазин</b> · ведущий инженер по планированию и организации производства</span><span>Декабрь 2026</span></div>
+</div></div>
+<div class="cue" aria-hidden="true"></div>
+</header>
+
+<section class="band" id="cases"><div class="wrap ov">
+<img src="assets/holo.jpg" alt="Голографические интерфейсы ИИ" data-r="l">
+<div>
+<p class="kicker" data-r>Содержание</p>
+<h2 data-r style="margin-bottom:18px">Пять кейсов</h2>
+<a class="row" href="#marking" data-r><span class="i">1</span><span><h3>Таблица маркировок</h3><span class="txt">PDF-схемы → Excel для печати на ПВХ-трубке</span></span><span class="pill ok">Работает</span></a>
+<a class="row" href="#zainsk" data-r><span class="i">2</span><span><h3>3D-дашборд, Заинск</h3><span class="txt">Цех бетонных блоков по Google Таблице</span></span><span class="pill ok">Работает</span></a>
+<a class="row" href="#profelectro" data-r><span class="i">3</span><span><h3>ПрофЭлектро</h3><span class="txt">Прослеживаемость и заказ-наряд</span></span><span class="pill ok">Работает</span></a>
+<a class="row" href="#supply" data-r><span class="i">4</span><span><h3>Снабжение</h3><span class="txt">ИИ-помощник по выгрузкам 1С</span></span><span class="pill wip">В разработке</span></a>
+<a class="row" href="#cmi" data-r style="border-bottom:0"><span class="i">5</span><span><h3>ЭлектроОптима</h3><span class="txt">Прослеживаемость ЦМИ</span></span><span class="pill wip">В разработке</span></a>
+</div></div></section>
+
+<section class="band soft" id="marking"><div class="wrap">
+<div class="head"><div><p class="kicker" data-r>Кейс 1 · Маркировка вторичной коммутации</p><h2 data-r>Таблица маркировок за минуты вместо ручного набора</h2></div>
+<p class="lead" data-r>Заказ <b>7097</b> — реконструкция ПС 110 кВ «Северная», КРУ-10 кВ «Техно». Заказчик потребовал печатать всю маркировку вторичной коммутации на ПВХ-трубке в формате «клемма начало / клемма конец / номер провода».</p></div>
+<div class="grid g2">
+<div class="card" data-r="l"><h3>Проблема</h3><p class="txt">Каждый провод — две строки: прямая и обратная. Только документ «Жгуты КРУ-КРУ (1 секция)» — 42 листа схем. Ручной перенос долгий, а опечатка уходит прямо в печать.</p><p class="code" style="margin-top:8px">яч.301-XT1:66/яч.303-XT1:39/3ELZ1</p></div>
+<div class="card acc" data-r="r"><h3>Решение</h3><p class="txt">Под задачу настроен навык ИИ: правила чтения схем и формат таблицы зафиксированы один раз и применяются к каждому новому документу. Инженер прикладывает PDF — и получает готовый файл.</p></div>
+</div>
+<h3 style="margin-top:64px;font-size:28px" data-r>Как это выглядит в работе</h3>
+<div class="demo" id="demo" data-r="z"><iframe src="assets/demo.html" title="Анимация: работа с ИИ над таблицей маркировок" loading="lazy"></iframe></div>
+<div class="flow" style="margin-top:56px">
+<div class="card" data-r><p class="kicker" style="margin:0">Что нужно на входе</p><h3>Исходные данные</h3><p class="txt">PDF из Компас-Электрик: Э4.1 — таблицы клеммников XT, Э4 — схема соединений; схемы жгутов Э4.x; расстановка ячеек по секциям.</p></div>
+<div class="card" data-r><p class="kicker" style="margin:0">Навык ИИ</p><h3>Обработка</h3><p class="txt">Чтение листов как изображений и текстового слоя; правила проекта: цепочки ячеек, обходные жгуты, проходные маркировки; самопроверка по схеме.</p></div>
+<div class="card acc" data-r><p class="kicker" style="margin:0;color:#CDEBFA">На выходе</p><h3>Готовый Excel</h3><p class="txt">По каждому проводу начало / конец / маркировка в обе стороны, подзаголовки по секциям — файл сразу идёт на принтер маркировки.</p></div>
+</div>
+<div class="grid g3" style="margin-top:22px">
+<div class="card" data-r><p class="num">Минуты</p><p class="txt">на готовый файл вместо ручного набора</p></div>
+<div class="card" data-r><p class="num" data-count="19">19</p><p class="txt">схем жгутов обработано по заказу 7097: УРОВ, ЛЗШ, дуговая защита, блокировки, цепи напряжения</p></div>
+<div class="card" data-r><p class="num" data-count="2">2</p><p class="txt">заказа уже на этом навыке: 7097 «Северная» и 7195 «ТЭЦ-25»</p></div>
+</div>
+<div class="grid g2" style="margin-top:22px">
+<div class="card acc" data-r><h3>Бонус: ИИ замечает ошибки в чертежах</h3><p class="txt">Перепутанные подписи EV_H / EV_K в Э4.7 и опечатка «яч.211-XT1:54» вместо XT1:44 в Э4.25 найдены при сверке контактов по маркировке.</p></div>
+<div class="card" data-r><h3>Знания не теряются</h3><p class="txt">Каждое уточнение становится правилом навыка: следующий заказ обрабатывается уже «без вопросов».</p></div>
+</div>
+</div></section>
+
+<section class="soft zk" id="zainsk">
+<video id="zkv" src="assets/laptop.mp4" poster="assets/laptop.jpg" muted loop playsinline preload="metadata" aria-label="Ноутбук в руке робота: на экране работает 3D-дашборд цеха"></video>
+<div class="ov2">
+<p class="kicker" data-r style="margin:0">Кейс 2 · Заинск</p>
+<h2 data-r style="font-size:clamp(30px,3.2vw,44px)">3D-дашборд цеха бетонных блоков</h2>
+<div class="card" data-r="l"><h3>Весь цикл в 3D</h3><p class="txt">От отливки стен на 6 столах до покраски, монтажа кабельных лотков и отгрузки тралом</p></div>
+<div class="card" data-r="l"><h3>Данные из Google Таблицы</h3><p class="txt">Мастер утром ставит статусы; лист «История» хранит вчерашний день</p></div>
+<div class="card" data-r="l"><h3>Живой день смены</h3><p class="txt">Анимация по реальному графику и времени цеха, работает со смартфона</p></div>
+<a data-r href="https://ramillm-hub.github.io/zainsk/" style="font-weight:600">Открыть демо: ramillm-hub.github.io/zainsk</a>
+</div>
+</section>
+
+<section class="band deep" id="profelectro"><div class="wrap">
+<p class="kicker" data-r>Кейс 3 · ПрофЭлектро</p>
+<h2 data-r style="max-width:16ch">Две системы для ПрофЭлектро</h2>
+<p class="lead" data-r style="margin:20px 0 40px">Щитовое оборудование и НКУ, 10–20 заказов одновременно, прослеживаемость до каждого шкафа.</p>
+<div class="grid g2">
+<div class="card" data-r="l"><span class="badge">1</span><h3>Заказ-наряд</h3><p class="txt">Мобильное приложение для рабочих: учёт операций и трудозатрат прямо с телефона</p></div>
+<div class="card acc" data-r="r"><span class="badge">2</span><h3>Прослеживаемость заказов</h3><p class="txt">Веб-система для всех отделов: от заведения заказа до ОТК и 3D-дашборда цеха</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap ph2">
+<div>
+<p class="kicker" data-r>Приложение 1 · Заказ-наряд</p>
+<h2 data-r>Заказ-наряд прямо на объекте</h2>
+<p class="lead" data-r style="margin-top:20px">Слесарь открывает приложение на телефоне, выбирает заказ и оборудование — данные сразу уходят в общую Google Таблицу, без бумаги и переноса вручную.</p>
+<div class="chips" data-r><span>работает офлайн</span><span>синхронизация с Google Таблицами</span><span>без App Store</span><span>фирменный стиль ПрофЭлектро</span></div>
+<div class="grid g2">
+<div class="card" data-r><h3>Наряд — на месте</h3><p class="txt">Не по памяти в конце смены</p></div>
+<div class="card" data-r><h3>Заказы из таблицы</h3><p class="txt">Списки из «Сводной таблицы заказов»</p></div>
+<div class="card" data-r><h3>Без интернета</h3><p class="txt">Отправится, когда появится сеть</p></div>
+<div class="card" data-r><h3>Без дублей</h3><p class="txt">Повторная отправка не задваивает строку</p></div>
+</div>
+</div>
+<img src="assets/phone.png" alt="Рука робота держит iPhone с экраном «Проверьте данные» приложения «Заказ-наряд»" data-r="r">
+</div></section>
+
+<section class="band soft"><div class="wrap">
+<div class="head"><h2 data-r>Четыре касания — и запись уже в таблице</h2><p class="lead" data-r>ФИО и дата подставляются сами, каждый шаг — один экран. На операцию уходит меньше минуты.</p></div>
+<div class="shots">
+<figure data-r><img src="assets/s3.png" alt="Экран выбора заказа">1 · Заказ</figure>
+<figure data-r><img src="assets/s4.png" alt="Экран выбора оборудования">2 · Шкаф</figure>
+<figure data-r><img src="assets/s7.png" alt="Экран проверки данных">3 · Проверка</figure>
+<figure data-r><img src="assets/s8.png" alt="Экран «Операция добавлена»">4 · Готово</figure>
+</div>
+<div class="tw" data-r style="margin-top:44px"><table>
+<tr><th>ФИО</th><th>Дата</th><th>Заказ</th><th>Оборудование</th><th>Операция</th><th>Время</th></tr>
+<tr><td>Иванов И.И.</td><td>15.09</td><td>7254</td><td>ЩУ-1</td><td>Электромонтаж монтажной панели ЩСН</td><td>11</td></tr>
+<tr><td>Петров П.П.</td><td>15.09</td><td>7254</td><td>ШП-2</td><td>Сборка каркаса и установка автоматов</td><td>6</td></tr>
+<tr><td>Иванов И.И.</td><td>16.09</td><td>7385</td><td>ЩУ</td><td>Разводка силовых кабелей</td><td>8</td></tr>
+</table></div>
+<p class="txt" style="margin-top:10px;font-size:14px">Лист «Заказ-наряд» в Google Таблице. Пример условный — фамилии и цифры не относятся к реальным заказам.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="kicker" data-r>Система 2 · Прослеживаемость</p>
+<h2 data-r style="margin-bottom:40px">Путь заказа через отделы</h2>
+<div class="net" id="net" data-r="z"><div class="netin"><svg width="1664" height="470" viewBox="0 0 1664 470" aria-label="Нейронная сеть отделов: задачи и данные заказа передаются между планированием, КТО, снабжением, 1С, цехом и ОТК"><path d="M180 170 Q700 320 1220 170" fill="none" stroke="#C9DCEE" stroke-width="2.5" stroke-dasharray="8 10"/><path d="M440 320 Q700 210 960 320" fill="none" stroke="#C9DCEE" stroke-width="2.5" stroke-dasharray="8 10"/><path d="M960 320 Q1220 210 1480 320" fill="none" stroke="#C9DCEE" stroke-width="2.5" stroke-dasharray="8 10"/><path d="M700 170 Q1090 285 1480 320" fill="none" stroke="#C9DCEE" stroke-width="2.5" stroke-dasharray="8 10"/><path d="M180 170 Q440 270 700 170" fill="none" stroke="#C9DCEE" stroke-width="2.5" stroke-dasharray="8 10"/><path d="M700 170 Q960 270 1220 170" fill="none" stroke="#C9DCEE" stroke-width="2.5" stroke-dasharray="8 10"/><path d="M440 320 Q960 170 1480 320" fill="none" stroke="#C9DCEE" stroke-width="2.5" stroke-dasharray="8 10"/><path d="M180 170 Q570 285 960 320" fill="none" stroke="#C9DCEE" stroke-width="2.5" stroke-dasharray="8 10"/><path d="M180 170 Q310 245 440 320" fill="none" stroke="#9CC6E6" stroke-width="5" stroke-linecap="round"/><path d="M440 320 Q570 245 700 170" fill="none" stroke="#9CC6E6" stroke-width="5" stroke-linecap="round"/><path d="M700 170 Q830 245 960 320" fill="none" stroke="#9CC6E6" stroke-width="5" stroke-linecap="round"/><path d="M960 320 Q1090 245 1220 170" fill="none" stroke="#9CC6E6" stroke-width="5" stroke-linecap="round"/><path d="M1220 170 Q1350 245 1480 320" fill="none" stroke="#9CC6E6" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="0" r="8" fill="#33AAE0" opacity="0"><set attributeName="opacity" to="1" begin="0.60s"/><animateMotion dur="2.6s" begin="0.60s" repeatCount="indefinite" path="M180 170 Q310 245 440 320"/></circle><circle cx="0" cy="0" r="8" fill="#33AAE0" opacity="0"><set attributeName="opacity" to="1" begin="1.90s"/><animateMotion dur="2.6s" begin="1.90s" repeatCount="indefinite" path="M180 170 Q310 245 440 320"/></circle><circle cx="0" cy="0" r="8" fill="#33AAE0" opacity="0"><set attributeName="opacity" to="1" begin="0.85s"/><animateMotion dur="2.6s" begin="0.85s" repeatCount="indefinite" path="M440 320 Q570 245 700 170"/></circle><circle cx="0" cy="0" r="8" fill="#33AAE0" opacity="0"><set attributeName="opacity" to="1" begin="2.15s"/><animateMotion dur="2.6s" begin="2.15s" repeatCount="indefinite" path="M440 320 Q570 245 700 170"/></circle><circle cx="0" cy="0" r="8" fill="#33AAE0" opacity="0"><set attributeName="opacity" to="1" begin="1.10s"/><animateMotion dur="2.6s" begin="1.10s" repeatCount="indefinite" path="M700 170 Q830 245 960 320"/></circle><circle cx="0" cy="0" r="8" fill="#33AAE0" opacity="0"><set attributeName="opacity" to="1" begin="2.40s"/><animateMotion dur="2.6s" begin="2.40s" repeatCount="indefinite" path="M700 170 Q830 245 960 320"/></circle><circle cx="0" cy="0" r="8" fill="#33AAE0" opacity="0"><set attributeName="opacity" to="1" begin="1.35s"/><animateMotion dur="2.6s" begin="1.35s" repeatCount="indefinite" path="M960 320 Q1090 245 1220 170"/></circle><circle cx="0" cy="0" r="8" fill="#33AAE0" opacity="0"><set attributeName="opacity" to="1" begin="2.65s"/><animateMotion dur="2.6s" begin="2.65s" repeatCount="indefinite" path="M960 320 Q1090 245 1220 170"/></circle><circle cx="0" cy="0" r="8" fill="#33AAE0" opacity="0"><set attributeName="opacity" to="1" begin="1.60s"/><animateMotion dur="2.6s" begin="1.60s" repeatCount="indefinite" path="M1220 170 Q1350 245 1480 320"/></circle><circle cx="0" cy="0" r="8" fill="#33AAE0" opacity="0"><set attributeName="opacity" to="1" begin="2.90s"/><animateMotion dur="2.6s" begin="2.90s" repeatCount="indefinite" path="M1220 170 Q1350 245 1480 320"/></circle><circle cx="0" cy="0" r="6" fill="#1670AE" opacity="0"><set attributeName="opacity" to="1" begin="1.00s"/><animateMotion dur="3.6s" begin="1.00s" repeatCount="indefinite" path="M180 170 Q700 320 1220 170"/></circle><circle cx="0" cy="0" r="6" fill="#1670AE" opacity="0"><set attributeName="opacity" to="1" begin="1.40s"/><animateMotion dur="3.6s" begin="1.40s" repeatCount="indefinite" path="M440 320 Q700 210 960 320"/></circle><circle cx="0" cy="0" r="6" fill="#1670AE" opacity="0"><set attributeName="opacity" to="1" begin="1.80s"/><animateMotion dur="3.6s" begin="1.80s" repeatCount="indefinite" path="M960 320 Q1220 210 1480 320"/></circle><circle cx="0" cy="0" r="6" fill="#1670AE" opacity="0"><set attributeName="opacity" to="1" begin="2.20s"/><animateMotion dur="3.6s" begin="2.20s" repeatCount="indefinite" path="M700 170 Q1090 285 1480 320"/></circle><circle cx="0" cy="0" r="6" fill="#1670AE" opacity="0"><set attributeName="opacity" to="1" begin="2.60s"/><animateMotion dur="3.6s" begin="2.60s" repeatCount="indefinite" path="M180 170 Q440 270 700 170"/></circle><circle cx="0" cy="0" r="6" fill="#1670AE" opacity="0"><set attributeName="opacity" to="1" begin="3.00s"/><animateMotion dur="3.6s" begin="3.00s" repeatCount="indefinite" path="M700 170 Q960 270 1220 170"/></circle><circle cx="0" cy="0" r="6" fill="#1670AE" opacity="0"><set attributeName="opacity" to="1" begin="3.40s"/><animateMotion dur="3.6s" begin="3.40s" repeatCount="indefinite" path="M440 320 Q960 170 1480 320"/></circle><circle cx="0" cy="0" r="6" fill="#1670AE" opacity="0"><set attributeName="opacity" to="1" begin="3.80s"/><animateMotion dur="3.6s" begin="3.80s" repeatCount="indefinite" path="M180 170 Q570 285 960 320"/></circle><circle cx="180" cy="170" r="30" fill="#33AAE0" opacity="0.35"><animate attributeName="r" values="30;56" dur="2.4s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.35;0" dur="2.4s" begin="0.0s" repeatCount="indefinite"/></circle><circle cx="180" cy="170" r="28" fill="#1670AE" stroke="#FFFFFF" stroke-width="5"/><circle cx="180" cy="170" r="9" fill="#FFFFFF"/><circle cx="440" cy="320" r="30" fill="#33AAE0" opacity="0.35"><animate attributeName="r" values="30;56" dur="2.4s" begin="0.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.35;0" dur="2.4s" begin="0.3s" repeatCount="indefinite"/></circle><circle cx="440" cy="320" r="28" fill="#1670AE" stroke="#FFFFFF" stroke-width="5"/><circle cx="440" cy="320" r="9" fill="#FFFFFF"/><circle cx="700" cy="170" r="30" fill="#33AAE0" opacity="0.35"><animate attributeName="r" values="30;56" dur="2.4s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.35;0" dur="2.4s" begin="0.6s" repeatCount="indefinite"/></circle><circle cx="700" cy="170" r="28" fill="#1670AE" stroke="#FFFFFF" stroke-width="5"/><circle cx="700" cy="170" r="9" fill="#FFFFFF"/><circle cx="960" cy="320" r="30" fill="#33AAE0" opacity="0.35"><animate attributeName="r" values="30;56" dur="2.4s" begin="0.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.35;0" dur="2.4s" begin="0.9s" repeatCount="indefinite"/></circle><circle cx="960" cy="320" r="28" fill="#1670AE" stroke="#FFFFFF" stroke-width="5"/><circle cx="960" cy="320" r="9" fill="#FFFFFF"/><circle cx="1220" cy="170" r="30" fill="#33AAE0" opacity="0.35"><animate attributeName="r" values="30;56" dur="2.4s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.35;0" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle><circle cx="1220" cy="170" r="28" fill="#1670AE" stroke="#FFFFFF" stroke-width="5"/><circle cx="1220" cy="170" r="9" fill="#FFFFFF"/><circle cx="1480" cy="320" r="30" fill="#33AAE0" opacity="0.35"><animate attributeName="r" values="30;56" dur="2.4s" begin="1.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.35;0" dur="2.4s" begin="1.5s" repeatCount="indefinite"/></circle><circle cx="1480" cy="320" r="28" fill="#13629A" stroke="#FFFFFF" stroke-width="5"/><circle cx="1480" cy="320" r="9" fill="#FFFFFF"/></svg><p style="font-family:Inter,Arial,sans-serif;position:absolute;left:20px;top:40px;width:320px;text-align:center;font-size:24px;line-height:1.3;color:#4A5E73;margin:0"><b style="color:#16324F">Планирование</b><br>заводит заказ</p>
+<p style="font-family:Inter,Arial,sans-serif;position:absolute;left:280px;top:364px;width:320px;text-align:center;font-size:24px;line-height:1.3;color:#4A5E73;margin:0"><b style="color:#16324F">КТО</b><br>СПФ · КД · паспорта</p>
+<p style="font-family:Inter,Arial,sans-serif;position:absolute;left:540px;top:40px;width:320px;text-align:center;font-size:24px;line-height:1.3;color:#4A5E73;margin:0"><b style="color:#16324F">Снабжение</b><br>закупка и поступления</p>
+<p style="font-family:Inter,Arial,sans-serif;position:absolute;left:800px;top:364px;width:320px;text-align:center;font-size:24px;line-height:1.3;color:#4A5E73;margin:0"><b style="color:#16324F">1С</b><br>СПФ в учётной системе</p>
+<p style="font-family:Inter,Arial,sans-serif;position:absolute;left:1060px;top:40px;width:320px;text-align:center;font-size:24px;line-height:1.3;color:#4A5E73;margin:0"><b style="color:#16324F">Цех</b><br>сборка и 7 этапов НКУ</p>
+<p style="font-family:Inter,Arial,sans-serif;position:absolute;left:1320px;top:364px;width:320px;text-align:center;font-size:24px;line-height:1.3;color:#4A5E73;margin:0"><b style="color:#16324F">ОТК</b><br>приёмка и замечания</p></div></div>
+<div class="route">
+<div class="card" data-r><span class="badge">1</span><h3>Планирование</h3><p class="txt">Заводит заказ и оборудование</p></div>
+<div class="card" data-r><span class="badge">2</span><h3>КТО</h3><p class="txt">СПФ ~30 %, КД ~60 %, паспорта ~10 %</p></div>
+<div class="card" data-r><span class="badge">3</span><h3>Снабжение</h3><p class="txt">Статусы закупки и поступления</p></div>
+<div class="card" data-r><span class="badge">4</span><h3>1С</h3><p class="txt">Задача завести или изменить СПФ</p></div>
+<div class="card" data-r><span class="badge">5</span><h3>Цех</h3><p class="txt">Щитовое: сборка. НКУ: 7 этапов</p></div>
+<div class="card acc" data-r><span class="badge">6</span><h3>ОТК</h3><p class="txt">Приёмка и замечания</p></div>
+</div>
+<div class="grid g2" style="margin-top:36px">
+<p class="lead" data-r><b style="color:var(--ink)">Принцип.</b> Завершённый шаг автоматически создаёт задачу следующему исполнителю.</p>
+<p class="lead" data-r><b style="color:var(--ink)">Пользователи.</b> 8 ролей — от инженера по планированию до кладовщика и ОТК, плюс гостевой просмотр.</p>
+</div>
+<h3 data-r style="margin-top:64px;font-size:28px">Как выглядит система</h3>
+<div class="gal g2a">
+<figure data-r="l"><img src="assets/app_orders.jpg" alt="Экран «Заказы» программы прослеживаемости" loading="lazy"><figcaption><b>Заказы.</b> Даты запуска и отгрузки, прогресс КД, комплектации и производства</figcaption></figure>
+<figure data-r="r"><img src="assets/app_shop.jpg" alt="Экран «3D-цех»: цифровой двойник цеха" loading="lazy"><figcaption><b>3D-цех.</b> Цифровой двойник: где каждый шкаф, загрузка участков, план на день</figcaption></figure>
+</div>
+<div class="gal g3a">
+<figure data-r><img src="assets/app_purchase.jpg" alt="Экран «Закупка»" loading="lazy"><figcaption><b>Закупка.</b> СПФ заказа: статусы, замены, поставщики, счета</figcaption></figure>
+<figure data-r><img src="assets/app_plan.jpg" alt="Экран «План на день»" loading="lazy"><figcaption><b>План на день.</b> Табель смены, задачи рабочим, % выполнения</figcaption></figure>
+<figure data-r><img src="assets/app_chat.jpg" alt="Экран «Сообщения»" loading="lazy"><figcaption><b>Сообщения.</b> Чаты по заказам и личные</figcaption></figure>
+</div>
+<div class="grid g3" style="margin-top:44px">
+<div class="card" data-r><h3>Задачи без писем</h3><p class="txt">Новый заказ → начальнику КТО → распределение этапов → исполнителю</p></div>
+<div class="card" data-r><h3>Замена комплектующих</h3><p class="txt">Запрос логиста уходит конструктору; разрешил — СПФ обновляется</p></div>
+<div class="card" data-r><h3>Учёт по шкафам</h3><p class="txt">План дня, назначение работ на рабочих, трудозатраты</p></div>
+<div class="card" data-r><h3>ОТК под контролем</h3><p class="txt">Замечания ведутся в системе с отметкой исполнения</p></div>
+<div class="card acc" data-r><h3>3D-дашборд цеха</h3><p class="txt">План 24,30 × 47,83 м: где сейчас каждое изделие</p></div>
+<div class="card" data-r><h3>Мессенджер</h3><p class="txt">Личные чаты, чат по заказу и общий чат завода</p></div>
+</div>
+<div class="grid g2" style="margin-top:22px">
+<div class="card" data-r><div class="big"><span class="num" style="font-size:clamp(34px,4vw,52px)">11.11.2026</span></div><p class="txt">Система в работе у сотрудников ПрофЭлектро. Вход по логину и паролю на веб-сервере Timeweb.</p><a href="https://cm472178.tw1.ru/#orders" style="font-weight:600">cm472178.tw1.ru — Прослеживаемость заказов</a></div>
+<div class="card acc" data-r><h3>Следующий шаг</h3><p class="txt">Связка с облачной 1С:ERP (1С:Фреш): заказы поставщикам и поступления, сравнение потребности с остатками склада.</p></div>
+</div>
+</div></section>
+
+<section class="band soft" id="supply"><div class="wrap">
+<div class="head"><div><p class="kicker" data-r>Кейс 4 · Снабжение комплектующих</p><h2 data-r>ИИ-помощник обработки заказа</h2></div><p class="lead" data-r>Работает с выгрузками Excel из 1С — сама 1С не затрагивается. Письма и действия в 1С выполняет специалист.</p></div>
+<div class="grid g3">
+<div class="card" data-r><span class="badge">1</span><h3>Выгрузка СПФ</h3><p class="txt">Спецификация заказа из 1С</p></div>
+<div class="card" data-r><span class="badge">2</span><h3>Фильтр исключений</h3><p class="txt">Убирает то, что не закупаем: канбан, мелкие провода и др.</p></div>
+<div class="card" data-r><span class="badge">3</span><h3>Количество</h3><p class="txt">Только из «Заказать под тек. заказ клиента»</p></div>
+<div class="card" data-r><span class="badge">4</span><h3>Сверка со складом</h3><p class="txt">Артикул, производитель, характеристики, ед. изм.</p></div>
+<div class="card" data-r><span class="badge">5</span><h3>Письма поставщикам</h3><p class="txt">Группировка по поставщику, проекты писем</p></div>
+<div class="card acc" data-r><span class="badge">6</span><h3>Счёт → 1С</h3><p class="txt">Построчная сверка счёта и Excel для загрузки в 1С</p></div>
+</div>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:56px"><h3 style="font-size:28px" data-r>Как это выглядит в работе</h3><img src="assets/think.png" alt="Пиксельный персонаж задумался" style="height:120px;width:auto" data-r="z"></div>
+<div style="position:relative"><div class="demo" id="demo2" style="aspect-ratio:1664/660" data-r="z"><iframe src="assets/demo_supply.html" title="Анимация: ИИ-помощник снабжения" loading="lazy" style="height:660px"></iframe></div><img src="assets/coffee.png" alt="Пиксельный персонаж с кофе за ноутбуком" class="mascot" data-r="r"></div>
+</div></section>
+
+<section class="band deep" id="cmi"><div class="wrap">
+<div class="head"><div><p class="kicker" data-r>Кейс 5 · ЭлектроОптима</p><h2 data-r>Прослеживаемость ЦМИ</h2></div><p class="lead" data-r>Первый этап единой программы прослеживаемости заказов завода: от запуска КТО до резки и гибки металла. Проект в разработке.</p></div>
+<div class="grid g3">
+<div class="card" data-r><h3>Сейчас</h3><p class="txt">Детали теряются на любой стадии и перезапускаются через «Срочку»; отметки о гибке нет, принимающего при передаче из ЦМИ тоже.</p></div>
+<div class="card" data-r><h3>Что делает программа</h3><p class="txt">Заказ и файл запуска — в программе вместо письма; очередь резки с приоритетами для лазера и КРП; отметки операций на 4 гибочных станках.</p></div>
+<div class="card acc" data-r><h3>Куда растёт</h3><p class="txt">Одно ПО на завод: Заказы, КТО, ОМТС, ЦМИ, ЦЭО, Планирование, ОТК, Наладка. Запуск от КТО — файлом с деревом сборок и деталей.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="summary"><div class="wrap">
+<p class="kicker" data-r>Итоги</p>
+<h2 data-r style="margin-bottom:40px">Что даёт ИИ в работе инженера</h2>
+<div class="grid g3">
+<div class="card" data-r><span class="badge">1</span><h3>Скорость</h3><p class="txt">Рутинное преобразование документов — за минуты; рабочие приложения — силами инженера, без отдельного программиста</p></div>
+<div class="card" data-r><span class="badge">2</span><h3>Качество</h3><p class="txt">Единые правила и самопроверка; ИИ замечает ошибки в исходных чертежах и данных</p></div>
+<div class="card" data-r><span class="badge">3</span><h3>Тиражирование</h3><p class="txt">Навыки и приложения переносятся на новые заказы, отделы и даже другие компании</p></div>
+</div>
+<div class="card acc" data-r style="margin-top:22px"><h3>Роль человека остаётся главной</h3><p class="txt">Инженер ставит задачу, задаёт правила и проверяет результат. Решения, письма и действия в 1С — за специалистом.</p></div>
+</div></section>
+
+<footer class="end band">
+<img class="bg" src="assets/plant.jpg" alt="Здание завода ЭлектроОптима">
+<div class="in">
+<img src="assets/logo.png" alt="ЭлектроОптима" style="height:44px;width:auto" data-r>
+<h2 data-r style="font-size:clamp(40px,5vw,68px)">Спасибо!</h2>
+<p class="lead" data-r>Рамиль Муртазин · ПТО</p>
+<p class="txt" data-r><b style="color:var(--ink)">3D-дашборд, Заинск:</b> <a href="https://ramillm-hub.github.io/zainsk/">ramillm-hub.github.io/zainsk</a><br><b style="color:var(--ink)">Прослеживаемость, ПрофЭлектро:</b> <a href="https://cm472178.tw1.ru/#orders">cm472178.tw1.ru</a></p>
+</div>
+</footer>
+
+<script>
+{
+const root=document.documentElement;root.classList.add('js');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const els=[...document.querySelectorAll('[data-r]')];
+els.forEach(e=>{const sib=[...e.parentElement.children].filter(x=>x.hasAttribute('data-r'));const i=sib.indexOf(e);e.style.transitionDelay=Math.min(i,6)*90+'ms'});
+const revealObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revealObs.unobserve(en.target);countUp(en.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+els.forEach(e=>revealObs.observe(e));
+setTimeout(()=>els.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('in')}),2500);
+function countUp(card){const n=card.querySelector('[data-count]');if(!n||still)return;const to=+n.dataset.count;let t0=null;const step=t=>{t0??=t;const p=Math.min((t-t0)/900,1);n.textContent=Math.round(to*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+const bar=document.getElementById('bar'),hero=document.getElementById('heroImg');
+const links=[...document.querySelectorAll('#links a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+let ticking=false;
+function onScroll(){const h=root.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%';
+if(!still&&scrollY<innerHeight)hero.style.transform='translateY('+scrollY*.25+'px) scale('+(1+scrollY/4000)+')';
+let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
+links.forEach((a,i)=>a.classList.toggle('on',i===cur));ticking=false}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+const demo=document.getElementById('demo'),fr=demo.querySelector('iframe');
+const fit=()=>{fr.style.transform='scale('+demo.clientWidth/1664+')'};
+const demoObs=new ResizeObserver(fit);demoObs.observe(demo);fit();
+const d2=document.getElementById('demo2'),f2=d2.querySelector('iframe');const fit2=()=>{f2.style.transform='scale('+d2.clientWidth/1664+')'};const d2Obs=new ResizeObserver(fit2);d2Obs.observe(d2);fit2();
+const net=document.getElementById('net'),ni=net.querySelector('.netin');
+const fitNet=()=>{ni.style.transform='scale('+net.clientWidth/1664+')'};
+const netObs=new ResizeObserver(fitNet);netObs.observe(net);fitNet();
+const v=document.getElementById('zkv');
+const vidObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
+vidObs.observe(v);
+}
+</script>
+</body>
+</html>
