@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>demo</title></head><body><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1664px;height:690px;overflow:hidden;background:transparent;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#16324F}
+#stage{position:absolute;inset:0;transform-origin:50% 62%;transition:transform 1.4s cubic-bezier(.6,0,.2,1),opacity .6s}
+#stage.zoom{transform:scale(1.55)}
+#win{position:absolute;left:82px;top:10px;width:1500px;height:670px;background:#FBFAF7;border-radius:26px;box-shadow:0 24px 60px rgba(22,50,79,.16);overflow:hidden;border:1px solid #E4E0D8}
+#bar{height:62px;display:flex;align-items:center;gap:12px;padding:0 26px;border-bottom:1px solid #ECE8E0;background:#F4F1EA}
+.dot{width:16px;height:16px;border-radius:50%}
+#ttl{margin-left:24px;font-size:26px;font-weight:700;display:flex;align-items:center;gap:12px}
+#av{width:34px;height:34px;border-radius:50%;background:#D97757}
+#msgs{position:absolute;left:0;right:0;top:62px;bottom:120px;padding:30px 60px}
+.u{position:absolute;right:60px;top:30px;max-width:900px;background:#EFEAE0;border-radius:22px;padding:20px 26px;font-size:26px;opacity:0;transform:translateY(20px);transition:.5s}
+.a{position:absolute;left:60px;top:220px;font-size:26px;opacity:0;transition:.5s;display:flex;gap:14px;align-items:center}
+.show{opacity:1!important;transform:none!important}
+.chip{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #E1DCD2;border-radius:16px;padding:12px 18px;font-size:24px;width:max-content}
+.pdf{width:44px;height:52px;border-radius:8px;background:#D9534F;color:#fff;font-size:15px;font-weight:700;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.xl{background:#1F7A45}
+#inbar{position:absolute;left:60px;right:60px;bottom:24px;height:80px;background:#fff;border:1px solid #DDD7CC;border-radius:22px;display:flex;align-items:center;padding:0 24px;font-size:26px;gap:16px}
+#inp{flex:1;color:#16324F;white-space:nowrap;overflow:hidden}
+#inp:after{content:"|";color:#D97757;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+#send{width:52px;height:52px;border-radius:14px;background:#D97757;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center}
+#drag{position:absolute;left:-420px;top:470px;transition:left 1.6s cubic-bezier(.5,0,.2,1),top 1.6s cubic-bezier(.5,0,.2,1),opacity .4s;z-index:5}
+#cur{position:absolute;width:0;height:0;border-left:16px solid #16324F;border-top:10px solid transparent;border-bottom:10px solid transparent;transform:rotate(-30deg);left:40px;top:50px}
+.tdots span{display:inline-block;width:12px;height:12px;border-radius:50%;background:#D97757;margin:0 4px;animation:pu 1s infinite}
+.tdots span:nth-child(2){animation-delay:.2s}.tdots span:nth-child(3){animation-delay:.4s}
+@keyframes pu{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+#work{position:absolute;inset:0;opacity:0;transition:opacity .8s;pointer-events:none}
+#work.show{opacity:1}
+#cv{position:absolute;inset:0}
+#page{position:absolute;left:130px;top:150px;width:300px;height:400px;background:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(22,50,79,.18);padding:22px;overflow:hidden}
+#page i{display:block;height:9px;background:#D7DEE6;border-radius:4px;margin:12px 0}
+#scan{position:absolute;left:0;right:0;height:46px;top:-46px;background:linear-gradient(180deg,rgba(51,170,224,0),rgba(51,170,224,.45))}
+#code{position:absolute;right:120px;top:120px;width:560px;height:430px;background:#16324F;border-radius:16px;padding:26px 28px;font-family:Consolas,"Courier New",monospace;font-size:24px;line-height:1.5;color:#BFE3F7;opacity:0;transition:opacity .6s;white-space:pre;overflow:hidden}
+#code b{color:#F2A97F;font-weight:400}
+#lbl{position:absolute;left:0;right:0;bottom:40px;text-align:center;font-size:28px;font-weight:700;color:#1670AE;opacity:0;transition:.5s}
+#res{position:absolute;left:50%;top:50%;width:900px;margin-left:-450px;margin-top:-210px;background:#fff;border-radius:24px;box-shadow:0 24px 60px rgba(22,50,79,.2);padding:34px 40px;opacity:0;transform:scale(.9);transition:.6s}
+#res .rw{font-family:Consolas,"Courier New",monospace;font-size:24px;padding:10px 0;border-bottom:1px solid #E6EAEE;color:#1B222B}
+#ok{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:700;margin-bottom:20px}
+#ck{width:44px;height:44px;border-radius:50%;background:#2FA36B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px}
+</style>
+<div id="stage">
+<div id="win">
+<div id="bar"><span class="dot" style="background:#E8776B"></span><span class="dot" style="background:#E9C063"></span><span class="dot" style="background:#7CC48A"></span><div id="ttl"><span id="av"></span>Claude</div></div>
+<div id="msgs">
+<div class="u" id="um"><div class="chip" style="margin-bottom:14px"><div class="pdf">PDF</div>ГЕЛА.674712.103 Э4.13.pdf</div>Сделай таблицу маркировок по скиллу «Жгуты PDF → Excel»</div>
+<div class="a" id="am"><span id="av2" style="width:34px;height:34px;border-radius:50%;background:#D97757"></span><span id="at">Claude думает</span><span class="tdots"><span></span><span></span><span></span></span></div>
+</div>
+<div id="inbar"><div id="ich"></div><div id="inp"></div><div id="send">↑</div></div>
+</div>
+<div id="drag"><div class="chip"><div class="pdf">PDF</div>ГЕЛА.674712.103 Э4.13.pdf</div><div id="cur"></div></div>
+</div>
+<div id="work"><canvas id="cv" width="1664" height="690"></canvas>
+<div id="page"><b style="font-size:24px">Э4.13</b><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><i></i><i style="width:75%"></i><i></i><i style="width:50%"></i><div id="scan"></div></div>
+<div id="code"></div>
+<div id="lbl">Изучаю схему…</div>
+</div>
+<div id="res"><div id="ok"><span id="ck">✓</span>Готово: Маркировка_Э4.13.xlsx</div>
+<div class="rw">яч.301-XT1:66/яч.303-XT1:39/3ELZ1</div>
+<div class="rw">яч.303-XT1:39/яч.301-XT1:66/3ELZ1</div>
+<div class="rw">яч.301-XT1:67/яч.303-XT1:40/3ELZB</div>
+<div class="rw" style="border:0">яч.303-XT1:40/яч.301-XT1:67/3ELZB</div></div>
+<script>
+const $=id=>document.getElementById(id),T=[];
+function at(ms,f){T.push(setTimeout(f,ms))}
+const PROMPT="Сделай таблицу маркировок по скиллу «Жгуты PDF → Excel»";
+const CODE=[["<b>import</b> pdfplumber, openpyxl"],["pages = <b>render</b>(pdf, dpi=300)"],["<b>for</b> p <b>in</b> pages:"],["    xt = <b>read_tables</b>(p, 'XT1')"],["    chain = <b>link_cells</b>(xt)"],["rows = <b>forward_back</b>(chain)"],["<b>check</b>(rows, source=pdf)"],["wb.<b>save</b>('Маркировка.xlsx')"]];
+let N=[],E=[],act=0,raf;
+function net(){N=[];E=[];const cols=[510,650,790,930];cols.forEach((x,c)=>{const k=c%2?6:5;for(let i=0;i<k;i++)N.push({x:x,y:140+i*(420/(k-1))+(c%2?0:0),c})});
+for(const a of N)for(const b of N)if(b.c==a.c+1)E.push([a,b,Math.random()]);}
+function draw(t){const g=$('cv').getContext('2d');g.clearRect(0,0,1664,690);
+E.forEach(([a,b,r])=>{const p=((t/1400+r)%1),on=act>a.c;g.strokeStyle=on?'rgba(51,170,224,.55)':'rgba(22,50,79,.12)';g.lineWidth=on?2.5:1.5;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
+if(on){g.fillStyle='#33AAE0';g.beginPath();g.arc(a.x+(b.x-a.x)*p,a.y+(b.y-a.y)*p,4,0,7);g.fill()}});
+N.forEach(n=>{const on=act>=n.c;g.fillStyle=on?'#1670AE':'#C9D6E3';g.beginPath();g.arc(n.x,n.y,on?13:10,0,7);g.fill();if(on){g.strokeStyle='rgba(51,170,224,.35)';g.lineWidth=8;g.beginPath();g.arc(n.x,n.y,20+4*Math.sin(t/300+n.y),0,7);g.stroke()}});
+raf=requestAnimationFrame(draw)}
+function reset(){T.forEach(clearTimeout);T.length=0;cancelAnimationFrame(raf);
+['um','am','work','res'].forEach(i=>{const e=$(i);e.style.transition='none';e.classList.remove('show');void e.offsetWidth;e.style.transition=''});const st=$('stage');st.style.transition='none';st.classList.remove('zoom');st.style.opacity=0;void st.offsetWidth;st.style.transition='';st.style.opacity=1;
+$('inp').textContent='';$('ich').innerHTML='';$('drag').style.cssText='';$('code').style.opacity=0;$('code').innerHTML='';$('lbl').style.opacity=0;$('scan').style.transition='none';$('scan').style.top='-46px';act=-1;$('at').textContent='Claude думает';}
+function run(){reset();
+at(500,()=>{$('drag').style.left='250px';$('drag').style.top='560px'});
+at(2200,()=>{$('drag').style.opacity=0;$('ich').innerHTML='<div class="chip" style="padding:6px 12px"><div class="pdf" style="width:30px;height:36px;font-size:11px">PDF</div>Э4.13.pdf</div>'});
+for(let i=0;i<=PROMPT.length;i++)at(2600+i*45,()=>{$('inp').textContent=PROMPT.slice(0,i)});
+const s=2600+PROMPT.length*45+400;
+at(s,()=>{$('inp').textContent='';$('ich').innerHTML='';$('um').classList.add('show')});
+at(s+800,()=>$('am').classList.add('show'));
+at(s+2000,()=>$('stage').classList.add('zoom'));
+at(s+3300,()=>{$('stage').style.opacity=0;$('work').classList.add('show');net();act=0;raf=requestAnimationFrame(draw);$('lbl').style.opacity=1;$('scan').style.transition='top 3s linear';$('scan').style.top='420px'});
+[1,2,3].forEach(k=>at(s+3300+k*900,()=>act=k));
+at(s+6600,()=>{$('lbl').textContent='Пишу код…';$('code').style.opacity=1;});
+CODE.forEach((l,i)=>at(s+6800+i*420,()=>{$('code').innerHTML+=l[0]+'\n'}));
+at(s+10600,()=>{$('lbl').textContent='Проверяю по исходной схеме…'});
+at(s+12000,()=>{$('work').classList.remove('show');$('res').classList.add('show')});
+at(s+16200,()=>$('res').classList.remove('show'));at(s+16900,run);}
+window.onload=()=>{$('lbl').textContent='Изучаю схему…';run()};
+const _r=reset;reset=function(){_r();$('lbl').textContent='Изучаю схему…'};
+</script>
+</body></html>
