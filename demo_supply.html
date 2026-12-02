@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>demo</title></head><body><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1664px;height:660px;overflow:hidden;background:transparent;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#1F1E1C}
+.serif{font-family:Georgia,"Times New Roman",serif}
+#win{position:absolute;left:62px;top:6px;width:1540px;height:648px;background:#FAF9F5;border-radius:24px;box-shadow:0 22px 56px rgba(40,30,20,.16);border:1px solid #E8E4DA;overflow:hidden}
+#bar{height:56px;display:flex;align-items:center;gap:10px;padding:0 24px;border-bottom:1px solid #ECE8DE;background:#F4F2EC;font-size:24px;font-weight:600}
+.dot{width:14px;height:14px;border-radius:50%}
+#hello{position:absolute;left:0;right:0;top:200px;text-align:center;font-size:44px;color:#3D3929;transition:opacity .5s}
+#hello span{color:#D97757}
+#um{position:absolute;right:50px;top:76px;background:#F0EEE6;border-radius:20px;padding:16px 22px;font-size:24px;opacity:0;transform:translateY(16px);transition:.5s;max-width:820px}
+.chip{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E1DCD0;border-radius:14px;padding:10px 16px;font-size:24px;width:max-content}
+.xl{width:40px;height:48px;border-radius:7px;background:#1F7A45;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px}
+#as{position:absolute;left:50px;top:226px;right:50px;bottom:120px;opacity:0;transition:.5s}
+#who{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:600;margin-bottom:16px}
+#who i{width:30px;height:30px;border-radius:50%;background:#D97757;display:block}
+#steps{position:absolute;left:0;top:44px;width:540px}
+.st{display:flex;align-items:center;gap:14px;font-size:24px;padding:9px 0;color:#9A968B;transition:color .4s}
+.st b{width:30px;height:30px;border-radius:50%;border:3px solid #D9D3C6;flex:none;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;transition:.3s}
+.st.run{color:#1F1E1C}.st.run b{border-color:#D97757;border-top-color:transparent;animation:sp 0.9s linear infinite}
+.st.ok{color:#1F1E1C}.st.ok b{background:#2FA36B;border-color:#2FA36B;animation:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+#pan{position:absolute;left:580px;top:-10px;right:0;bottom:0}
+.sc{position:absolute;inset:0;opacity:0;transform:translateY(20px);transition:.6s}
+.sc.on{opacity:1;transform:none}
+.card{background:#fff;border:1px solid #E6E1D6;border-radius:16px;box-shadow:0 8px 22px rgba(40,30,20,.08)}
+#sheet{position:absolute;left:30px;top:40px;width:300px;height:250px;padding:18px;overflow:hidden}
+#sheet i{display:block;height:20px;margin:7px 0;background:repeating-linear-gradient(90deg,#E7EFE9 0 70px,#fff 70px 74px);border-radius:3px}
+#scan{position:absolute;left:0;right:0;height:40px;top:-40px;background:linear-gradient(180deg,rgba(217,119,87,0),rgba(217,119,87,.35))}
+#db{position:absolute;right:60px;top:60px;width:200px;height:220px}
+.cyl{position:absolute;left:0;width:200px;height:58px;border-radius:50%;background:#E9E4D8;border:3px solid #CFC7B6}
+.cylb{position:absolute;left:0;top:29px;width:200px;height:160px;background:#F1EDE3;border-left:3px solid #CFC7B6;border-right:3px solid #CFC7B6}
+#dbl{position:absolute;right:20px;top:300px;width:280px;text-align:center;font-size:24px;color:#6B675E}
+#lines{position:absolute;left:330px;top:120px;width:250px;height:80px}
+.ln{position:absolute;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,#D97757 0 14px,transparent 14px 26px);background-size:26px 4px;animation:fl .6s linear infinite;opacity:.8}
+@keyframes fl{to{background-position:26px 0}}
+.mail{position:absolute;width:270px;padding:18px 20px;font-size:24px}
+.mail p{color:#6B675E;margin-top:6px;font-size:24px}
+.mail s{display:block;text-decoration:none;height:10px;border-radius:5px;background:#ECE7DC;margin-top:10px}
+.tag{display:inline-block;font-size:24px;padding:2px 12px;border-radius:99px;background:#FBE7DE;color:#9C4A2C;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:24px}
+td,th{padding:12px 14px;border-bottom:1px solid #EEE9DF;text-align:left}
+th{color:#8A867C;font-weight:600;background:#F7F5EF}
+tr{opacity:0;transition:opacity .4s}tr.on{opacity:1}
+.pill{padding:3px 12px;border-radius:99px;font-size:24px;white-space:nowrap}
+.g{background:#DDF2E5;color:#1C6B3E}.w{background:#FDEBC8;color:#8A5300}
+#ok{display:flex;align-items:center;gap:14px;font-size:28px;font-weight:700;margin-bottom:14px}
+#ok b{width:42px;height:42px;border-radius:50%;background:#2FA36B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}
+#inb{position:absolute;left:50px;right:50px;bottom:22px;height:78px;background:#fff;border:1px solid #DDD7CA;border-radius:20px;display:flex;align-items:center;gap:14px;padding:0 22px;font-size:24px;box-shadow:0 4px 14px rgba(40,30,20,.06)}
+#inp{flex:1;white-space:nowrap;overflow:hidden}
+#inp:after{content:"|";color:#D97757;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+#send{width:50px;height:50px;border-radius:14px;background:#D97757;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center}
+#drag{position:absolute;left:-460px;top:520px;transition:left 1.5s cubic-bezier(.5,0,.2,1),top 1.5s cubic-bezier(.5,0,.2,1),opacity .4s;z-index:5}
+#cur{position:absolute;width:0;height:0;border-left:16px solid #1F1E1C;border-top:10px solid transparent;border-bottom:10px solid transparent;transform:rotate(-30deg);left:34px;top:48px}
+</style>
+<div id="win">
+<div id="bar"><span class="dot" style="background:#E8776B"></span><span class="dot" style="background:#E9C063"></span><span class="dot" style="background:#7CC48A"></span><span style="margin-left:18px">Claude</span></div>
+<div id="hello" class="serif">Добрый день, Рамиль</div>
+<div id="um"><div class="chip" style="margin-bottom:12px"><div class="xl">XLS</div>Заказ_7669_выгрузка_1С.xlsx</div>Обработай заказ по скиллу «Снабжение комплектующих»</div>
+<div id="as">
+<div id="who"><i></i>Claude</div>
+<div id="steps">
+<div class="st" id="s0"><b></b>Изучаю выгрузку заказа</div>
+<div class="st" id="s1"><b></b>Сверяю с базой правил и складом</div>
+<div class="st" id="s2"><b></b>Готовлю письма поставщикам</div>
+<div class="st" id="s3"><b></b>Сверяю счета с потребностью</div>
+<div class="st" id="s4"><b></b>Собираю файл для загрузки в 1С</div>
+</div>
+<div id="pan">
+<div class="sc" id="c0">
+<div class="card" id="sheet"><div style="font-size:24px;font-weight:600;margin-bottom:6px">Заказ 7669</div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div id="scan"></div></div>
+<div id="lines"><div class="ln" style="top:10px"></div><div class="ln" style="top:38px;animation-duration:.8s"></div><div class="ln" style="top:66px;animation-duration:.5s"></div></div>
+<div id="db"><div class="cylb"></div><div class="cyl" style="top:160px"></div><div class="cyl" style="top:0"></div></div>
+<div id="dbl">База правил и<br>свободные остатки</div>
+</div>
+<div class="sc" id="c1">
+<div class="card mail" style="left:0;top:20px"><b>Кому: ЭТМ</b><p>Запрос счёта по заказу 7669</p><s></s><s style="width:80%"></s><s style="width:60%"></s><span class="tag">черновик</span></div>
+<div class="card mail" style="left:290px;top:40px"><b>Кому: Электрокомплект</b><p>Запрос счёта по заказу 7669</p><s></s><s style="width:70%"></s><s style="width:85%"></s><span class="tag">черновик</span></div>
+<div class="card mail" style="left:580px;top:60px"><b>Кому: IEK</b><p>Запрос счёта</p><s></s><s style="width:75%"></s><s style="width:55%"></s><span class="tag">черновик</span></div>
+</div>
+<div class="sc" id="c2"><div class="card" style="overflow:hidden">
+<table><tr class="on"><th>Позиция</th><th>Нужно</th><th>В счёте</th><th>Итог</th></tr>
+<tr><td>Выкл. АВДТ B10N 2P C10</td><td>3</td><td>3</td><td><span class="pill g">совпадает</span></td></tr>
+<tr><td>Выкл. M06N 1P C10</td><td>1</td><td>1</td><td><span class="pill g">совпадает</span></td></tr>
+<tr><td>Выкл. NXM-63H/3P 32A</td><td>2</td><td>1</td><td><span class="pill w">не хватает 1</span></td></tr>
+</table></div></div>
+<div class="sc" id="c3"><div class="card" style="padding:26px 30px">
+<div id="ok"><b>✓</b>Загрузка_в_1С_заказ_поставщику.xlsx</div>
+<table><tr class="on"><th>Номенклатура</th><th>Кол-во</th><th>Поставщик</th></tr>
+<tr class="on"><td>Выкл. АВДТ B10N 2P C10</td><td>3</td><td>ЭТМ</td></tr>
+<tr class="on"><td>Выкл. M06N 1P C10</td><td>1</td><td>IEK</td></tr></table>
+<p style="font-size:24px;color:#6B675E;margin-top:14px">Готов к загрузке. Расхождение по NXM-63H вынесено на согласование.</p>
+</div></div>
+</div>
+</div>
+<div id="inb"><div id="ich"></div><div id="inp"></div><div id="send">↑</div></div>
+</div>
+<div id="drag"><div class="chip"><div class="xl">XLS</div>Заказ_7669_выгрузка_1С.xlsx</div><div id="cur"></div></div>
+<script>
+const $=i=>document.getElementById(i),T=[];const at=(m,f)=>T.push(setTimeout(f,m));
+const P="Обработай заказ по скиллу «Снабжение комплектующих»";
+function quiet(e){e.style.transition='none';void e.offsetWidth;}
+function reset(){T.forEach(clearTimeout);T.length=0;
+['um','as','c0','c1','c2','c3'].forEach(i=>{const e=$(i);quiet(e);e.classList.remove('on');e.style.opacity='';e.style.transform='';void e.offsetWidth;e.style.transition=''});
+$('um').style.opacity=0;$('as').style.opacity=0;$('hello').style.opacity=1;
+for(let i=0;i<5;i++)$('s'+i).className='st';
+document.querySelectorAll('#c2 tr').forEach((r,i)=>{if(i)r.classList.remove('on')});
+$('inp').textContent='';$('ich').innerHTML='';$('drag').style.cssText='';$('scan').style.transition='none';$('scan').style.top='-40px'}
+function phase(i,on){for(let k=0;k<4;k++)$('c'+k).classList.toggle('on',k===on);if(i>0)$('s'+(i-1)).className='st ok';if(i<5)$('s'+i).className='st run'}
+function run(){reset();
+at(400,()=>{$('drag').style.left='300px';$('drag').style.top='560px'});
+at(2000,()=>{$('drag').style.opacity=0;$('ich').innerHTML='<div class="chip" style="padding:5px 12px"><div class="xl" style="width:28px;height:34px;font-size:10px">XLS</div>7669.xlsx</div>'});
+for(let i=0;i<=P.length;i++)at(2400+i*40,()=>$('inp').textContent=P.slice(0,i));
+const s=2400+P.length*40+400;
+at(s,()=>{$('inp').textContent='';$('ich').innerHTML='';$('hello').style.opacity=0;$('um').style.opacity=1;$('um').style.transform='none'});
+at(s+700,()=>{$('as').style.opacity=1;phase(0,0);$('scan').style.transition='top 2.4s linear';$('scan').style.top='260px'});
+at(s+3000,()=>phase(1,0));
+at(s+5200,()=>phase(2,1));
+at(s+8400,()=>phase(3,2));
+[1,2,3].forEach(k=>at(s+8800+k*700,()=>document.querySelectorAll('#c2 tr')[k].classList.add('on')));
+at(s+12000,()=>phase(4,3));
+at(s+14500,()=>phase(5,3));
+at(s+18500,()=>{$('as').style.opacity=0;$('um').style.opacity=0});
+at(s+19300,run)}
+window.onload=run;
+</script>
+</body></html>
